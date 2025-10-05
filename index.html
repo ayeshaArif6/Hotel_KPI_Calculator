@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Hotel KPI Calculator</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <h1>Hotel KPI Calculator</h1>
+      <p class="sub">Enter core metrics to see KPIs update in real time.</p>
+    </header>
+    
+    <div id="globalWarn" class="msg msg--warn" role="alert" aria-live="assertive" hidden>
+      <strong>Heads up:</strong> Rooms Sold exceeds Total Rooms. Double-check your inputs.
+    </div>
+
+    <section class="card">
+      <h2 class="card-title">Inputs</h2>
+      <form class="grid" id="kpi-form" novalidate>
+        <label class="field">
+          <span>Total Rooms Available</span>
+          <input type="number" id="roomsTotal" min="0" step="1" inputmode="numeric" placeholder="e.g., 120" aria-describedby="err-roomsTotal" />
+          <p class="error-text" id="err-roomsTotal" aria-live="polite"></p>
+        </label>
+
+        <label class="field">
+          <span>Rooms Sold</span>
+          <input type="number" id="roomsSold" min="0" step="1" inputmode="numeric" placeholder="e.g., 98" aria-describedby="err-roomsSold" />
+          <p class="error-text" id="err-roomsSold" aria-live="polite"></p>
+        </label>
+
+        <label class="field">
+          <span>Total Room Revenue ($)</span>
+          <input type="number" id="revenue" min="0" step="0.01" inputmode="decimal" placeholder="e.g., 12850.50" aria-describedby="err-revenue" />
+          <p class="error-text" id="err-revenue" aria-live="polite"></p>
+        </label>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2 class="card-title">KPIs</h2>
+      <div class="kpi-grid" aria-live="polite">
+        <div class="kpi">
+          <div class="kpi-label">Occupancy</div>
+          <div class="kpi-value" id="occupancy">—</div>
+          <div class="kpi-sub">= Rooms Sold / Total Rooms</div>
+        </div>
+
+        <div class="kpi">
+          <div class="kpi-label">Average Daily Rate (ADR)</div>
+          <div class="kpi-value" id="adr">—</div>
+          <div class="kpi-sub">= Revenue / Rooms Sold</div>
+        </div>
+
+        <div class="kpi">
+          <div class="kpi-label">Revenue per Available Room (RevPAR)</div>
+          <div class="kpi-value" id="revpar">—</div>
+          <div class="kpi-sub">= Revenue / Total Rooms</div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <button id="resetBtn" class="btn" type="button" aria-label="Clear all inputs">Reset</button>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
